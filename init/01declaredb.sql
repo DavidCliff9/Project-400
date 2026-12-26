@@ -1,0 +1,3 @@
+CREATE DATABASE itsm_db;
+CREATE DATABASE itam_db;
+CREATE DATABASE scanner_db;

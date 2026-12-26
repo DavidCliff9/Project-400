@@ -1,0 +1,30 @@
+services:
+  #Postgres database
+  pg:
+    container_name: PRO400
+    image: postgres:latest
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      PGDATA: /data/postgres
+    volumes:
+      - ./db:/data/postgres
+      - ./init:/docker-entrypoint-initdb.d
+    ports:
+      - 5432:5432
+    networks:
+      - backend
+
+  #WebUI
+  adminer:
+    container_name: PRO400-WebUI
+    image: adminer
+    restart: always
+    ports:
+      - "8081:8080"
+    networks:
+      - backend
+
+networks:
+  backend:
